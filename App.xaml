@@ -1,0 +1,10 @@
+﻿<Application x:Class="HydrationAssistant.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:HydrationAssistant"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <!-- Persists across theme swaps (theme dictionaries live in MergedDictionaries) -->
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Application.Resources>
+</Application>

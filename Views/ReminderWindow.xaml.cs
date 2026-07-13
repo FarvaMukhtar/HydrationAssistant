@@ -74,13 +74,19 @@ namespace HydrationAssistant.Views
 
         private void SlideIn()
         {
-            var anim = new DoubleAnimation(ActualHeight, 0, new Duration(TimeSpan.FromMilliseconds(450)))
+            // Start off-screen to the right, then walk left into place.
+            double offset = ActualWidth + 60;
+
+            Character.BeginWalk();
+
+            var anim = new DoubleAnimation(offset, 0, new Duration(TimeSpan.FromMilliseconds(1700)))
             {
-                EasingFunction = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.35 }
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };
-            Opacity = 0;
-            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(300))));
-            Slide.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, anim);
+            anim.Completed += (_, _) => Character.EndWalk();
+
+            Opacity = 1;
+            Slide.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, anim);
         }
 
         private void OnCloseRequested(object? sender, EventArgs e)
@@ -91,13 +97,21 @@ namespace HydrationAssistant.Views
             }
             _closing = true;
 
-            var anim = new DoubleAnimation(0, ActualHeight, new Duration(TimeSpan.FromMilliseconds(350)))
+            // Walk back out to the right.
+            double offset = ActualWidth + 60;
+
+            Character.BeginWalk();
+
+            var anim = new DoubleAnimation(0, offset, new Duration(TimeSpan.FromMilliseconds(1400)))
             {
-                EasingFunction = new BackEase { EasingMode = EasingMode.EaseIn, Amplitude = 0.25 }
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseIn }
             };
-            anim.Completed += (_, _) => Close();
-            BeginAnimation(OpacityProperty, new DoubleAnimation(1, 0, new Duration(TimeSpan.FromMilliseconds(350))));
-            Slide.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, anim);
+            anim.Completed += (_, _) =>
+            {
+                Character.EndWalk();
+                Close();
+            };
+            Slide.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, anim);
         }
 
         protected override void OnClosed(EventArgs e)

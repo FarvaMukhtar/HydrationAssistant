@@ -26,6 +26,29 @@ namespace HydrationAssistant.Controls
             set => SetValue(StateProperty, value);
         }
 
+        /// <summary>Starts the walking cycle (legs swing + body bob).</summary>
+        public void BeginWalk()
+        {
+            if (Resources["WalkStoryboard"] is Storyboard sb)
+            {
+                sb.Begin(this, true);
+            }
+        }
+
+        /// <summary>Stops walking and settles the legs back to standing.</summary>
+        public void EndWalk()
+        {
+            if (Resources["WalkStoryboard"] is Storyboard sb)
+            {
+                sb.Stop(this);
+            }
+
+            LeftLegRotate.Angle = 0;
+            RightLegRotate.Angle = 0;
+            BodyBob.X = 0;
+            BodyBob.Y = 0;
+        }
+
         private static void OnStateChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is CharacterView cv && e.NewValue is ReminderState.Happy)

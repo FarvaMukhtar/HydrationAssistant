@@ -12,11 +12,9 @@ Write-Host "1/5  Stopping any running instance..." -ForegroundColor Cyan
 Get-Process -Name HydrationAssistant -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 1
 
-Write-Host "2/5  Publishing self-contained build (this can take a minute)..." -ForegroundColor Cyan
-dotnet publish $csproj -c Release -r win-x64 --self-contained true `
-    -p:PublishSingleFile=true `
-    -p:IncludeNativeLibrariesForSelfExtract=true `
-    -o $pubDir | Out-Null
+Write-Host "2/5  Publishing app..." -ForegroundColor Cyan
+# Framework-dependent + RollForward=Major so it runs on the installed .NET (8 or newer).
+dotnet publish $csproj -c Release -p:RollForward=Major -o $pubDir | Out-Null
 
 Write-Host "3/5  Copying to permanent folder: $destDir" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $destDir | Out-Null

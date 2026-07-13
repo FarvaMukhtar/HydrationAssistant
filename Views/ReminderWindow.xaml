@@ -43,7 +43,7 @@
 
     <Grid Margin="16">
         <Grid.RenderTransform>
-            <TranslateTransform x:Name="Slide" X="0" Y="260" />
+            <TranslateTransform x:Name="Slide" X="0" Y="0" />
         </Grid.RenderTransform>
 
         <Grid HorizontalAlignment="Right">
@@ -100,7 +100,7 @@
             </Border>
 
             <!-- Character -->
-            <controls:CharacterView Grid.Row="1"
+            <controls:CharacterView x:Name="Character" Grid.Row="1"
                                     HorizontalAlignment="Right"
                                     Margin="0,4,12,0"
                                     State="{Binding State}" />
